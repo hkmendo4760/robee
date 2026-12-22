@@ -8,8 +8,8 @@ import time
 import hw
 from distance_test import to_cm
 
-LEFT, CENTER, RIGHT = 120, 90, 60    # head angles (the range servo_test.py swept)
-SETTLE = 0.4                         # seconds for the head to stop moving
+LEFT, CENTER, RIGHT = 150, 90, 30    # head angles: 60 degrees each way, to see past a wide object
+SETTLE = 0.6                         # seconds for the head to stop moving
 PINGS = 5                            # readings per side; we keep the middle one
 FAR = 400                            # no echo = nothing in range
 ROOM = 40                            # a side needs more than this many cm

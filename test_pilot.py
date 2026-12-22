@@ -82,7 +82,13 @@ st = fresh()
 lib.obstacle_step(st, 100, 50)
 check("clear path cruises", (st.phase, st.tgt_l, st.tgt_r), (0, 45, 45))
 lib.obstacle_step(st, 20, 50)
-check("obstacle starts phase 1", (st.phase, st.tgt_l, st.tgt_r), (1, -55, 55))
+check("obstacle: stop and look", (st.phase, st.tgt_l, st.tgt_r), (8, 0, 0))
+lib.obstacle_step(st, 20, 50)
+check("keeps waiting while looking", (st.phase, st.tgt_l, st.tgt_r), (8, 0, 0))
+st.t_first = 450
+lib.choose_side(st, 100, 50)
+lib.obstacle_step(st, 100, 0)
+check("more room left: phase 1 turns left", (st.phase, st.side, st.tgt_l, st.tgt_r), (1, 1, -55, 55))
 ticks = {1: 1}
 wheels = {1: (st.tgt_l, st.tgt_r)}
 for _ in range(200):
@@ -96,6 +102,29 @@ check("phase lengths (loops)", [ticks[p] for p in range(1, 8)], [9, 14, 9, 12, 9
 check("phase wheels", [wheels[p] for p in range(1, 8)],
       [(-55, 55), (45, 45), (55, -55), (45, 45), (55, -55), (45, 45), (-55, 55)])
 check("back to cruise", (st.phase, st.tgt_l, st.tgt_r), (0, 45, 45))
+
+# ---- choose_side ----------------------------------------------------------
+for left, right, want in [(100, 50, (2, 1, 1)), (50, 100, (2, 1, -1)), (80, 80, (2, 1, 1)),
+                          (40, 40, (1, 0, 1)), (10, 41, (2, 1, -1)), (999, 20, (2, 1, 1))]:
+    st = fresh()
+    st.mode, st.phase = 2, 8
+    lib.choose_side(st, left, right)
+    check(f"choose_side({left},{right})", (st.mode, st.phase, st.side), want)
+    if st.phase == 1:
+        check("  first turn time", st.timer_ms, 200)
+
+# going right mirrors every turn
+st = fresh()
+st.mode, st.phase = 2, 8
+lib.choose_side(st, 50, 100)
+wheels = {}
+for _ in range(200):
+    lib.obstacle_step(st, 100, 50)
+    if st.phase == 0:
+        break
+    wheels.setdefault(st.phase, (st.tgt_l, st.tgt_r))
+check("going right: phase wheels", [wheels[p] for p in range(1, 8)],
+      [(55, -55), (45, 45), (-55, 55), (45, 45), (-55, 55), (45, 45), (55, -55)])
 
 # ---- obstacle_step: too close during the maneuver -------------------------
 for phase in (2, 4, 6):

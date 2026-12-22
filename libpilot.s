@@ -17,6 +17,7 @@
 @   follow_speed(st*, cm)           Part 1: speed that holds target_cm
 @   apply_cmd(st*, key)             phone-app key -> mode / manual targets
 @   obstacle_step(st*, cm, dt_ms)   Part 2: obstacle offset maneuver
+@   choose_side(st*, left_cm, right_cm)   which way around
 @   pilot_init(st*)                 fill the state struct with defaults
 @   pilot_step(st*, key, echo_us, dt_ms)   main decision function, returns cm
 @
@@ -27,9 +28,9 @@
         .syntax unified
         .text
 
-@ ---- state struct: 27 x 32-bit ints = 108 bytes (see ICD section 3) ------
+@ ---- state struct: 30 x 32-bit ints = 120 bytes (see ICD section 3) ------
         .equ MODE,       0      @ 0 FOLLOW, 1 MANUAL, 2 OBSTACLE
-        .equ PHASE,      4      @ obstacle maneuver phase 0..7
+        .equ PHASE,      4      @ obstacle maneuver phase 0..7, 8 = looking
         .equ TIMER,      8      @ ms left in the current phase
         .equ CUR_L,     12      @ OUTPUT: left wheel speed now (after ramp)
         .equ CUR_R,     16      @ OUTPUT: right wheel speed now (after ramp)
@@ -56,13 +57,17 @@
         .equ LOST_CM,   96      @ farther than this = no box, stop
         .equ DEAD_CM,  100      @ +/- band around target with no motion
         .equ STOP_CM,  104      @ obstacle maneuver: closer than this = stop
-        .equ ST_SIZE,  108
+        .equ ROOM_CM,  108      @ a side needs more room than this to be chosen
+        .equ T_FIRST,  112      @ ms for the first pivot (it starts from a stop)
+        .equ SIDE,     116      @ way around: 1 = left, -1 = right
+        .equ ST_SIZE,  120
 
         .equ MODE_FOLLOW,   0
         .equ MODE_MANUAL,   1
         .equ MODE_OBSTACLE, 2
 
         .equ NO_ECHO,     999
+        .equ PHASE_LOOK,    8
         .equ K_STRAIGHT,    0
         .equ K_LEFT,        1
         .equ K_RIGHT,       2
@@ -308,6 +313,9 @@ ac_done:
 @
 @ Phases 1-3 move the car sideways off the line, 4 passes the obstacle,
 @ 5-7 mirror 1-3 back onto the line. No encoders, so turns are timed.
+@ That is the way around on the LEFT. SIDE = -1 swaps every left and right.
+@ Phase 8 comes first: stand still while robot.py turns the head and
+@ measures both sides. choose_side then starts phase 1.
 @ In the forward phases (2, 4, 6), cm < stop_cm stops at once -> MANUAL.
 @ ---------------------------------------------------------------------------
         .global obstacle_step
@@ -323,13 +331,13 @@ obstacle_step:
         ldr     r3, [r4, #OBS_CM]       @ cruising: anything ahead?
         cmp     r1, r3
         bge     os_straight             @ path clear
-        mov     r5, #1                  @ obstacle! start phase 1
+        mov     r5, #PHASE_LOOK         @ obstacle! stop and look both ways
         str     r5, [r4, #PHASE]
-        ldr     r3, [r4, #T_TURN]
-        str     r3, [r4, #TIMER]
-        b       os_apply
+        b       os_halt
 
 os_maneuver:
+        cmp     r5, #PHASE_LOOK
+        beq     os_halt                 @ still looking: stay put
         tst     r5, #1
         bne     os_timer                @ odd phase = pivoting, no check
         ldr     r3, [r4, #STOP_CM]
@@ -356,6 +364,11 @@ os_timer:
 os_apply:
         adr     r6, obs_kind            @ what do the wheels do in this phase?
         ldr     r7, [r6, r5, lsl #2]
+        cmp     r7, #K_STRAIGHT
+        beq     os_straight
+        ldr     r3, [r4, #SIDE]
+        cmp     r3, #0
+        rsblt   r7, r7, #3              @ going right: K_LEFT <-> K_RIGHT
         cmp     r7, #K_LEFT
         beq     os_left
         cmp     r7, #K_RIGHT
@@ -370,6 +383,8 @@ os_stop:
         str     r3, [r4, #MODE]
         mov     r3, #0
         str     r3, [r4, #PHASE]
+os_halt:
+        mov     r3, #0
         str     r3, [r4, #TGT_L]
         str     r3, [r4, #TGT_R]
         str     r3, [r4, #CUR_L]        @ skip the ramp: stop right now
@@ -400,6 +415,41 @@ obs_next_dur:
 
 @ ---------------------------------------------------------------------------
 @ void pilot_init(state *st)    copy the defaults table into the struct
+@ ---------------------------------------------------------------------------
+@ void choose_side(state *st, int left_cm, int right_cm)
+@ Called once after looking both ways (phase 8).
+@   roomier side <= room_cm  -> blocked: stay stopped, MANUAL
+@   otherwise                -> go around on the roomier side (tie = left)
+@ ---------------------------------------------------------------------------
+        .global choose_side
+        .type   choose_side, %function
+choose_side:
+        push    {fp, lr}
+        add     fp, sp, #4
+
+        cmp     r1, r2
+        movge   r3, #1                  @ left has more room (or equal)
+        mvnlt   r3, #0                  @ right has more room: -1
+        movlt   r1, r2                  @ r1 = the bigger distance
+        str     r3, [r0, #SIDE]
+
+        ldr     r3, [r0, #ROOM_CM]
+        cmp     r1, r3
+        ble     cs_blocked
+        mov     r3, #1                  @ start the maneuver
+        str     r3, [r0, #PHASE]
+        ldr     r3, [r0, #T_FIRST]
+        str     r3, [r0, #TIMER]
+        b       cs_done
+cs_blocked:
+        mov     r3, #MODE_MANUAL
+        str     r3, [r0, #MODE]
+        mov     r3, #0
+        str     r3, [r0, #PHASE]
+cs_done:
+        sub     sp, fp, #4
+        pop     {fp, pc}
+
 @ ---------------------------------------------------------------------------
         .global pilot_init
         .type   pilot_init, %function
@@ -438,6 +488,9 @@ defaults:
         .word   150                             @ lost_cm
         .word   3                               @ dead_cm
         .word   15                              @ stop_cm
+        .word   40                              @ room_cm
+        .word   200                             @ t_first ms
+        .word   1                               @ side
 
 @ ---------------------------------------------------------------------------
 @ int pilot_step(state *st, int key, int echo_us, int dt_ms)

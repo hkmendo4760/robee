@@ -53,6 +53,8 @@ python3 robot.py --mode obstacle --set t_turn=500 --set t_side=650
 | t_pass | 600 | ms driving beside the obstacle |
 | kp, min_spd, max_fwd, max_rev | 3, 30, 60, 45 | follow controller |
 | lost_cm, dead_cm | 150, 3 | stop when farther than this; no motion within ±dead |
+| room_cm | 40 | after looking both ways, a side needs more room than this |
+| t_first | 200 | ms for the first turn, which starts from a stop |
 | stop_cm | 15 | going around an obstacle: closer than this = stop, back to MANUAL |
 
 Each run writes `logs/run_<date>_<time>.csv` (distance, mode, phase, targets, wheel speeds) for the results section.

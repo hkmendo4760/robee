@@ -18,6 +18,7 @@ FULL = 0xFFFF          # 16-bit PCA9685 duty cycle
 ENA, IN1, IN2, IN3, IN4, ENB = 8, 9, 10, 11, 12, 13
 TRIG, ECHO = 20, 21
 FORWARD = -1           # -1: motor plugs run backward since the 2026-12-22 rebuild; 1 = normal
+SERVO = 4              # PCA9685 channel that turns the head
 SWAPPED = True         # left motor is on driver side B, right on A, since the same rebuild
 
 
@@ -74,11 +75,17 @@ class Car:
                 return 0
         return int((time.perf_counter() - start) * 1_000_000)
 
+    def look(self, angle):
+        """Point the head. 90 = straight ahead, 0..180 degrees = 500..2500 us."""
+        pulse_us = 500 + angle * 2000 / 180
+        self._set(SERVO, int(pulse_us * FULL / 20000))   # 50 Hz = 20000 us
+
     def stop(self):
         self.drive(0, 0)
 
     def close(self):
         self.stop()
+        self._set(SERVO, 0)                  # no pulses = head goes limp
         self.trig.close()
         self.echo.close()
         self.pwm.deinit()

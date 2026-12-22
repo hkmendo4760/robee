@@ -106,6 +106,9 @@ class FakeCar:
     def drive(self, left, right):
         self.left, self.right = left, right
 
+    def look(self, angle):
+        pass
+
     def echo_us(self):
         if not self.box:
             return 0

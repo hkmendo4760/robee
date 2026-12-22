@@ -17,7 +17,10 @@ import socket
 import time
 
 import hw
+import look_test
 import pilot
+
+LOOKING = 8            # obstacle phase: stopped, waiting for left and right distances
 
 UDP_PORT = 8888
 
@@ -64,6 +67,7 @@ def main():
     start = last = time.monotonic()
     tick = 0
     try:
+        car.look(look_test.CENTER)
         while True:
             key = 0
             try:
@@ -92,6 +96,17 @@ def main():
                       f"target=({st.tgt_l:4d},{st.tgt_r:4d}) "
                       f"wheels=({st.cur_l:4d},{st.cur_r:4d})")
             tick += 1
+
+            if mode == "OBSTACLE" and st.phase == LOOKING:
+                left = int(look_test.look(car, look_test.LEFT))
+                right = int(look_test.look(car, look_test.RIGHT))
+                car.look(look_test.CENTER)
+                time.sleep(look_test.SETTLE)
+                lib.choose_side(st, left, right)       # <-- assembly decides
+                way = "BLOCKED" if st.phase == 0 else "LEFT" if st.side > 0 else "RIGHT"
+                print(f"LOOK     left={left} right={right} -> {way}", flush=True)
+                last = time.monotonic()                # looking time doesn't count
+                continue
 
             spare = args.period - (time.monotonic() - now)
             if spare > 0:

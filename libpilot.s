@@ -56,7 +56,7 @@
         .equ MAX_REV,   92      @ follow mode reverse limit
         .equ LOST_CM,   96      @ farther than this = no box, stop
         .equ DEAD_CM,  100      @ +/- band around target with no motion
-        .equ STOP_CM,  104      @ obstacle maneuver: closer than this = stop
+        .equ STOP_CM,  104      @ leaving the first obstacle: closer = look again
         .equ ROOM_CM,  108      @ a side needs more room than this to be chosen
         .equ T_FIRST,  112      @ ms for the first pivot (it starts from a stop)
         .equ SIDE,     116      @ way around: 1 = left, -1 = right
@@ -316,7 +316,9 @@ ac_done:
 @ That is the way around on the LEFT. SIDE = -1 swaps every left and right.
 @ Phase 8 comes first: stand still while robot.py turns the head and
 @ measures both sides. choose_side then starts phase 1.
-@ In the forward phases (2, 4, 6), cm < stop_cm stops at once -> MANUAL.
+@ Something close while driving forward -> back to phase 8, look again:
+@   phase 2 (still beside the obstacle)  cm < stop_cm
+@   phases 4 and 6 (should be clear)     cm < obs_cm
 @ ---------------------------------------------------------------------------
         .global obstacle_step
         .type   obstacle_step, %function
@@ -331,18 +333,18 @@ obstacle_step:
         ldr     r3, [r4, #OBS_CM]       @ cruising: anything ahead?
         cmp     r1, r3
         bge     os_straight             @ path clear
-        mov     r5, #PHASE_LOOK         @ obstacle! stop and look both ways
-        str     r5, [r4, #PHASE]
-        b       os_halt
+        b       os_look                 @ obstacle!
 
 os_maneuver:
         cmp     r5, #PHASE_LOOK
         beq     os_halt                 @ still looking: stay put
         tst     r5, #1
         bne     os_timer                @ odd phase = pivoting, no check
-        ldr     r3, [r4, #STOP_CM]
+        cmp     r5, #2
+        ldreq   r3, [r4, #STOP_CM]
+        ldrne   r3, [r4, #OBS_CM]
         cmp     r1, r3
-        blt     os_stop                 @ about to hit something
+        blt     os_look                 @ something new in the way
 os_timer:
         ldr     r3, [r4, #TIMER]
         sub     r3, r3, r2              @ timer -= dt
@@ -378,10 +380,8 @@ os_straight:
         str     r3, [r4, #TGT_L]
         str     r3, [r4, #TGT_R]
         b       os_done
-os_stop:
-        mov     r3, #MODE_MANUAL        @ give up and wait for a key
-        str     r3, [r4, #MODE]
-        mov     r3, #0
+os_look:
+        mov     r3, #PHASE_LOOK         @ stop and look both ways
         str     r3, [r4, #PHASE]
 os_halt:
         mov     r3, #0
@@ -474,12 +474,12 @@ defaults:
         .word   0, 0, 0, 0                      @ cur_l, cur_r, tgt_l, tgt_r
         .word   NO_ECHO, NO_ECHO, NO_ECHO, NO_ECHO, 0   @ cm, h0-h2, hidx
         .word   30                              @ target_cm
-        .word   25                              @ obs_cm
+        .word   40                              @ obs_cm
         .word   45                              @ cruise %
         .word   55                              @ turn %
         .word   5                               @ step % per loop
-        .word   450                             @ t_turn ms
-        .word   700                             @ t_side ms
+        .word   320                             @ t_turn ms
+        .word   900                             @ t_side ms
         .word   600                             @ t_pass ms
         .word   3                               @ kp
         .word   30                              @ min_spd %

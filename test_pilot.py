@@ -98,7 +98,7 @@ for _ in range(200):
     ticks[st.phase] = ticks.get(st.phase, 0) + 1
     wheels.setdefault(st.phase, (st.tgt_l, st.tgt_r))
 check("phase order", sorted(ticks), [1, 2, 3, 4, 5, 6, 7])
-check("phase lengths (loops)", [ticks[p] for p in range(1, 8)], [9, 14, 9, 12, 9, 14, 9])
+check("phase lengths (loops)", [ticks[p] for p in range(1, 8)], [9, 18, 7, 12, 7, 18, 7])
 check("phase wheels", [wheels[p] for p in range(1, 8)],
       [(-55, 55), (45, 45), (55, -55), (45, 45), (55, -55), (45, 45), (-55, 55)])
 check("back to cruise", (st.phase, st.tgt_l, st.tgt_r), (0, 45, 45))
@@ -127,17 +127,16 @@ check("going right: phase wheels", [wheels[p] for p in range(1, 8)],
       [(55, -55), (45, 45), (-55, 55), (45, 45), (-55, 55), (45, 45), (55, -55)])
 
 # ---- obstacle_step: too close during the maneuver -------------------------
-for phase in (2, 4, 6):
+for phase, near in ((2, 15), (4, 40), (6, 40)):
     st = fresh()
     st.mode, st.phase, st.timer_ms, st.cur_l, st.cur_r = 2, phase, 500, 45, 45
-    lib.obstacle_step(st, 14, 50)
-    check(f"phase {phase} at 14 cm stops",
+    lib.obstacle_step(st, near - 1, 50)
+    check(f"phase {phase} at {near - 1} cm stops and looks",
           (pilot.MODE_NAMES[st.mode], st.phase, st.tgt_l, st.tgt_r, st.cur_l, st.cur_r),
-          ("MANUAL", 0, 0, 0, 0, 0))
-st = fresh()
-st.mode, st.phase, st.timer_ms = 2, 2, 500
-lib.obstacle_step(st, 15, 50)
-check("phase 2 at 15 cm keeps going", (st.mode, st.phase, st.tgt_l), (2, 2, 45))
+          ("OBSTACLE", 8, 0, 0, 0, 0))
+    st.phase, st.timer_ms = phase, 500
+    lib.obstacle_step(st, near, 50)
+    check(f"phase {phase} at {near} cm keeps going", (st.phase, st.tgt_l), (phase, 45))
 st = fresh()
 st.mode, st.phase, st.timer_ms = 2, 1, 500
 lib.obstacle_step(st, 5, 50)

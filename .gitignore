@@ -1,0 +1,17 @@
+# code only: notes and media stay on the PC
+HANDOFF.md
+photos/
+videos/
+*.jpg
+*.jpeg
+*.png
+*.mov
+*.mp4
+*.zip
+# build output
+*.o
+*.so
+__pycache__/
+logs/
+# local settings and keys
+.env

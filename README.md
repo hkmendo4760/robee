@@ -1,0 +1,57 @@
+# Robot car source - CSCI 212 Final Project
+
+| File | Language | Role |
+|---|---|---|
+| `libpilot.s` | **ARM assembly** | Every decision that uses sensor data: echo → cm, median filter, follow speed, obstacle maneuver, mode toggles, acceleration ramp |
+| `hw.py` | Python | Robot hardware interface only (pins, PWM, echo timing). Adapted from OSOYOO `picar-udp-control4.py` |
+| `robot.py` | Python | Loop: read UDP key, time echo, call `pilot_step()`, apply wheel speeds, log CSV |
+| `pilot.py` | Python | ctypes binding: struct layout and function signatures |
+| `test_pilot.py` | Python | Unit tests for every assembly function |
+| `send_key.py` | Python | Send an app key without the phone |
+| `Makefile` | make | Build `libpilot.so`, run tests, run the car |
+
+Needs **32-bit** Raspberry Pi OS, I2C enabled, and the pip packages
+`adafruit-circuitpython-pca9685 adafruit-circuitpython-servokit` (installed with `--break-system-packages`).
+
+## Build and test (no batteries needed)
+
+```
+make            # builds libpilot.so
+make test       # runs the assembly unit tests
+make dry        # fake sensor, no motors: watch the decisions print
+```
+
+While `make dry` runs, send keys from a second shell, `python3 send_key.py O`, or from the phone app.
+
+## Run on the car
+
+```
+make run        # starts in MANUAL, drive with the app
+make follow     # starts in FOLLOW (Part 1)
+```
+
+App keys: **F8 (O)** toggles obstacle mode on and off, **F7 (T)** toggles follow mode,
+arrows (A/B/L/R) drive, and stop (E) stops. In the app, set the car's IP address and port 8888.
+
+If left and right are reversed, add `--swap`: `python3 robot.py --swap`.
+
+## Tuning without rebuilding
+
+```
+python3 robot.py --mode obstacle --set t_turn=500 --set t_side=650
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| target_cm | 30 | follow distance |
+| obs_cm | 25 | obstacle trigger distance |
+| cruise | 45 | straight speed % |
+| turn | 55 | pivot speed % |
+| step | 5 | max % change per loop (accel limit) |
+| t_turn | 450 | ms for a ~45° pivot |
+| t_side | 700 | ms on each diagonal |
+| t_pass | 600 | ms driving beside the obstacle |
+| kp, min_spd, max_fwd, max_rev | 3, 30, 60, 45 | follow controller |
+| lost_cm, dead_cm | 150, 3 | stop when farther than this; no motion within ±dead |
+
+Each run writes `logs/run_<date>_<time>.csv` (distance, mode, phase, targets, wheel speeds) for the results section.

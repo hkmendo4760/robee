@@ -18,6 +18,7 @@ FULL = 0xFFFF          # 16-bit PCA9685 duty cycle
 ENA, IN1, IN2, IN3, IN4, ENB = 8, 9, 10, 11, 12, 13
 TRIG, ECHO = 20, 21
 FORWARD = -1           # -1: motor plugs run backward since the 2026-12-22 rebuild; 1 = normal
+SWAPPED = True         # left motor is on driver side B, right on A, since the same rebuild
 
 
 class Car:
@@ -27,7 +28,7 @@ class Car:
         from board import SCL, SDA
         from adafruit_pca9685 import PCA9685
 
-        self.swap = swap_sides
+        self.swap = swap_sides != SWAPPED    # --swap flips whatever SWAPPED says
         self.trim = trim                     # % to slow one wheel: + left, - right
         self.pwm = PCA9685(busio.I2C(SCL, SDA))
         self.pwm.frequency = 50
@@ -48,12 +49,12 @@ class Car:
         self._set(en, min(abs(pct), 100) * FULL // 100)
 
     def drive(self, left, right):
-        if self.swap:
-            left, right = right, left
         if self.trim > 0:
             left = int(left * (100 - self.trim) / 100)
         elif self.trim < 0:
             right = int(right * (100 + self.trim) / 100)
+        if self.swap:                        # after trim, so trim means the real side
+            left, right = right, left
         left, right = left * FORWARD, right * FORWARD
         self._motor(IN1, IN2, ENA, left)      # motor A
         self._motor(IN3, IN4, ENB, right)     # motor B

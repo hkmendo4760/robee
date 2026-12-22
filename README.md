@@ -33,7 +33,7 @@ make follow     # starts in FOLLOW (Part 1)
 App keys: **F8 (O)** toggles obstacle mode on and off, **F7 (T)** toggles follow mode,
 arrows (A/B/L/R) drive, and stop (E) stops. In the app, set the car's IP address and port 8888.
 
-If left and right are reversed, add `--swap`: `python3 robot.py --swap`.
+The motor plugs are swapped on this car (`SWAPPED` in `hw.py`). If left and right are ever reversed, add `--swap`: `python3 robot.py --swap`.
 
 ## Tuning without rebuilding
 
@@ -53,5 +53,6 @@ python3 robot.py --mode obstacle --set t_turn=500 --set t_side=650
 | t_pass | 600 | ms driving beside the obstacle |
 | kp, min_spd, max_fwd, max_rev | 3, 30, 60, 45 | follow controller |
 | lost_cm, dead_cm | 150, 3 | stop when farther than this; no motion within ±dead |
+| stop_cm | 15 | going around an obstacle: closer than this = stop, back to MANUAL |
 
 Each run writes `logs/run_<date>_<time>.csv` (distance, mode, phase, targets, wheel speeds) for the results section.

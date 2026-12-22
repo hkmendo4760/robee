@@ -489,7 +489,7 @@ defaults:
         .word   3                               @ dead_cm
         .word   15                              @ stop_cm
         .word   40                              @ room_cm
-        .word   200                             @ t_first ms
+        .word   260                             @ t_first ms
         .word   1                               @ side
 
 @ ---------------------------------------------------------------------------

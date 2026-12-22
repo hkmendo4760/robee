@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1126" font-family="Segoe UI, Arial, sans-serif"><title>Robee wiring diagram</title><rect width="1100" height="1126" fill="#fff"/><text x="40" y="46" font-size="26" text-anchor="start" fill="#222" font-weight="700">Robee wiring, as built 2026-12-22</text>
+<text x="40" y="74" font-size="16" text-anchor="start" fill="#555" font-weight="400">Left and right are Robee&#39;s own, looking the way it drives.</text>
+<text x="550" y="112" font-size="20" text-anchor="middle" fill="#222" font-weight="700">Raspberry Pi header</text>
+<text x="550" y="134" font-size="14" text-anchor="middle" fill="#555" font-weight="400">end away from USB</text>
+<text x="505" y="156" font-size="14" text-anchor="middle" fill="#555" font-weight="400">Pi side</text>
+<text x="595" y="156" font-size="14" text-anchor="middle" fill="#555" font-weight="400">battery side</text>
+<rect x="464" y="166" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="505" y="185" font-size="16" text-anchor="middle" fill="#222" font-weight="700">1</text>
+<line x1="404" y1="179" x2="464" y2="179" stroke="#555" stroke-width="9"/><line x1="405" y1="179" x2="463" y2="179" stroke="#2e9e3f" stroke-width="7"/>
+<text x="394" y="185" font-size="16" text-anchor="end" fill="#222" font-weight="400">3.3 V feed to breadboard A</text>
+<rect x="554" y="166" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="595" y="185" font-size="16" text-anchor="middle" fill="#222" font-weight="700">2</text>
+<line x1="636" y1="179" x2="696" y2="179" stroke="#555" stroke-width="9"/><line x1="637" y1="179" x2="695" y2="179" stroke="#d62728" stroke-width="7"/>
+<text x="706" y="185" font-size="16" text-anchor="start" fill="#222" font-weight="400">PCA V+ / VCC (5 V)</text>
+<rect x="464" y="196" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="505" y="215" font-size="16" text-anchor="middle" fill="#222" font-weight="700">3</text>
+<line x1="404" y1="209" x2="464" y2="209" stroke="#555" stroke-width="9"/><line x1="405" y1="209" x2="463" y2="209" stroke="#1f5fd0" stroke-width="7"/>
+<text x="394" y="215" font-size="16" text-anchor="end" fill="#222" font-weight="400">PCA SDA</text>
+<rect x="554" y="196" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="595" y="215" font-size="16" text-anchor="middle" fill="#222" font-weight="700">4</text>
+<line x1="636" y1="209" x2="696" y2="209" stroke="#555" stroke-width="9"/><line x1="637" y1="209" x2="695" y2="209" stroke="#d62728" stroke-width="7"/>
+<text x="706" y="215" font-size="16" text-anchor="start" fill="#222" font-weight="400">PCA V+ / VCC (5 V)</text>
+<rect x="464" y="226" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="505" y="245" font-size="16" text-anchor="middle" fill="#222" font-weight="700">5</text>
+<line x1="404" y1="239" x2="464" y2="239" stroke="#555" stroke-width="9"/><line x1="405" y1="239" x2="463" y2="239" stroke="#d62728" stroke-width="7"/>
+<text x="394" y="245" font-size="16" text-anchor="end" fill="#222" font-weight="400">PCA SCL (signal, not power)</text>
+<rect x="554" y="226" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="595" y="245" font-size="16" text-anchor="middle" fill="#888" font-weight="400">6</text>
+<rect x="464" y="256" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="505" y="275" font-size="16" text-anchor="middle" fill="#888" font-weight="400">7</text>
+<rect x="554" y="256" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="595" y="275" font-size="16" text-anchor="middle" fill="#888" font-weight="400">8</text>
+<rect x="464" y="286" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="505" y="305" font-size="16" text-anchor="middle" fill="#222" font-weight="700">9</text>
+<line x1="404" y1="299" x2="464" y2="299" stroke="#555" stroke-width="9"/><line x1="405" y1="299" x2="463" y2="299" stroke="#222222" stroke-width="7"/>
+<text x="394" y="305" font-size="16" text-anchor="end" fill="#222" font-weight="400">PCA GND</text>
+<rect x="554" y="286" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="595" y="305" font-size="16" text-anchor="middle" fill="#888" font-weight="400">10</text>
+<rect x="464" y="316" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="505" y="335" font-size="16" text-anchor="middle" fill="#888" font-weight="400">11</text>
+<text x="454" y="335" font-size="15" text-anchor="end" fill="#888" font-weight="400">planned: IR receiver S</text>
+<rect x="554" y="316" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="595" y="335" font-size="16" text-anchor="middle" fill="#888" font-weight="400">12</text>
+<rect x="464" y="346" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="505" y="365" font-size="16" text-anchor="middle" fill="#888" font-weight="400">13</text>
+<rect x="554" y="346" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="595" y="365" font-size="16" text-anchor="middle" fill="#888" font-weight="400">14</text>
+<text x="646" y="365" font-size="15" text-anchor="start" fill="#888" font-weight="400">planned: IR receiver GND</text>
+<rect x="464" y="376" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="505" y="395" font-size="16" text-anchor="middle" fill="#888" font-weight="400">15</text>
+<rect x="554" y="376" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="595" y="395" font-size="16" text-anchor="middle" fill="#222" font-weight="700">16</text>
+<line x1="636" y1="389" x2="696" y2="389" stroke="#555" stroke-width="9"/><line x1="637" y1="389" x2="695" y2="389" stroke="#ffffff" stroke-width="7"/>
+<text x="706" y="395" font-size="16" text-anchor="start" fill="#222" font-weight="400">RIGHT speed sensor DO (GPIO23)</text>
+<rect x="464" y="406" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="505" y="425" font-size="16" text-anchor="middle" fill="#222" font-weight="700">17</text>
+<line x1="404" y1="419" x2="464" y2="419" stroke="#555" stroke-width="9"/><line x1="405" y1="419" x2="463" y2="419" stroke="#d62728" stroke-width="7"/>
+<text x="394" y="425" font-size="16" text-anchor="end" fill="#222" font-weight="400">Ultrasonic Vcc (3.3 V)</text>
+<rect x="554" y="406" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="595" y="425" font-size="16" text-anchor="middle" fill="#222" font-weight="700">18</text>
+<line x1="636" y1="419" x2="696" y2="419" stroke="#555" stroke-width="9"/><line x1="637" y1="419" x2="695" y2="419" stroke="#ffffff" stroke-width="7"/>
+<text x="706" y="425" font-size="16" text-anchor="start" fill="#222" font-weight="400">LEFT speed sensor DO (GPIO24)</text>
+<rect x="464" y="436" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="505" y="455" font-size="16" text-anchor="middle" fill="#888" font-weight="400">19</text>
+<rect x="554" y="436" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="595" y="455" font-size="16" text-anchor="middle" fill="#222" font-weight="700">20</text>
+<line x1="636" y1="449" x2="696" y2="449" stroke="#555" stroke-width="9"/><line x1="637" y1="449" x2="695" y2="449" stroke="#222222" stroke-width="7"/>
+<text x="706" y="455" font-size="16" text-anchor="start" fill="#222" font-weight="400">Speed sensor GND</text>
+<rect x="464" y="466" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="505" y="485" font-size="16" text-anchor="middle" fill="#888" font-weight="400">21</text>
+<rect x="554" y="466" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="595" y="485" font-size="16" text-anchor="middle" fill="#888" font-weight="400">22</text>
+<rect x="464" y="496" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="505" y="515" font-size="16" text-anchor="middle" fill="#888" font-weight="400">23</text>
+<rect x="554" y="496" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="595" y="515" font-size="16" text-anchor="middle" fill="#888" font-weight="400">24</text>
+<rect x="464" y="526" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="505" y="545" font-size="16" text-anchor="middle" fill="#888" font-weight="400">25</text>
+<text x="454" y="545" font-size="15" text-anchor="end" fill="#888" font-weight="400">planned: Buzzer GND</text>
+<rect x="554" y="526" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="595" y="545" font-size="16" text-anchor="middle" fill="#888" font-weight="400">26</text>
+<text x="646" y="545" font-size="15" text-anchor="start" fill="#888" font-weight="400">planned: Buzzer IO</text>
+<rect x="464" y="556" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="505" y="575" font-size="16" text-anchor="middle" fill="#888" font-weight="400">27</text>
+<rect x="554" y="556" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="595" y="575" font-size="16" text-anchor="middle" fill="#888" font-weight="400">28</text>
+<rect x="464" y="586" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="505" y="605" font-size="16" text-anchor="middle" fill="#222" font-weight="700">29</text>
+<line x1="404" y1="599" x2="464" y2="599" stroke="#555" stroke-width="9"/><line x1="405" y1="599" x2="463" y2="599" stroke="#f2c200" stroke-width="7"/>
+<text x="394" y="605" font-size="16" text-anchor="end" fill="#222" font-weight="400">Line sensor (GPIO5)</text>
+<rect x="554" y="586" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="595" y="605" font-size="16" text-anchor="middle" fill="#222" font-weight="700">30</text>
+<line x1="636" y1="599" x2="696" y2="599" stroke="#555" stroke-width="9"/><line x1="637" y1="599" x2="695" y2="599" stroke="#222222" stroke-width="7"/>
+<text x="706" y="605" font-size="16" text-anchor="start" fill="#222" font-weight="400">Speed sensor GND</text>
+<rect x="464" y="616" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="505" y="635" font-size="16" text-anchor="middle" fill="#222" font-weight="700">31</text>
+<line x1="404" y1="629" x2="464" y2="629" stroke="#555" stroke-width="9"/><line x1="405" y1="629" x2="463" y2="629" stroke="#1f5fd0" stroke-width="7"/>
+<text x="394" y="635" font-size="16" text-anchor="end" fill="#222" font-weight="400">Line sensor (GPIO6)</text>
+<rect x="554" y="616" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="595" y="635" font-size="16" text-anchor="middle" fill="#888" font-weight="400">32</text>
+<rect x="464" y="646" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="505" y="665" font-size="16" text-anchor="middle" fill="#222" font-weight="700">33</text>
+<line x1="404" y1="659" x2="464" y2="659" stroke="#555" stroke-width="9"/><line x1="405" y1="659" x2="463" y2="659" stroke="#7b3fc4" stroke-width="7"/>
+<text x="394" y="665" font-size="16" text-anchor="end" fill="#222" font-weight="400">Line sensor (GPIO13)</text>
+<rect x="554" y="646" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="595" y="665" font-size="16" text-anchor="middle" fill="#888" font-weight="400">34</text>
+<rect x="464" y="676" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="505" y="695" font-size="16" text-anchor="middle" fill="#222" font-weight="700">35</text>
+<line x1="404" y1="689" x2="464" y2="689" stroke="#555" stroke-width="9"/><line x1="405" y1="689" x2="463" y2="689" stroke="#12908e" stroke-width="7"/>
+<text x="394" y="695" font-size="16" text-anchor="end" fill="#222" font-weight="400">Line sensor (GPIO19)</text>
+<rect x="554" y="676" width="82" height="26" rx="5" fill="#ffffff" stroke="#888" />
+<text x="595" y="695" font-size="16" text-anchor="middle" fill="#888" font-weight="400">36</text>
+<rect x="464" y="706" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="505" y="725" font-size="16" text-anchor="middle" fill="#222" font-weight="700">37</text>
+<line x1="404" y1="719" x2="464" y2="719" stroke="#555" stroke-width="9"/><line x1="405" y1="719" x2="463" y2="719" stroke="#8a5a2b" stroke-width="7"/>
+<text x="394" y="725" font-size="16" text-anchor="end" fill="#222" font-weight="400">Line sensor (GPIO26)</text>
+<rect x="554" y="706" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="595" y="725" font-size="16" text-anchor="middle" fill="#222" font-weight="700">38</text>
+<line x1="636" y1="719" x2="696" y2="719" stroke="#555" stroke-width="9"/><line x1="637" y1="719" x2="695" y2="719" stroke="#f2c200" stroke-width="7"/>
+<text x="706" y="725" font-size="16" text-anchor="start" fill="#222" font-weight="400">Ultrasonic Trig (GPIO20)</text>
+<rect x="464" y="736" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="505" y="755" font-size="16" text-anchor="middle" fill="#222" font-weight="700">39</text>
+<line x1="404" y1="749" x2="464" y2="749" stroke="#555" stroke-width="9"/><line x1="405" y1="749" x2="463" y2="749" stroke="#222222" stroke-width="7"/>
+<text x="394" y="755" font-size="16" text-anchor="end" fill="#222" font-weight="400">Ultrasonic Gnd</text>
+<rect x="554" y="736" width="82" height="26" rx="5" fill="#eef3fb" stroke="#888" />
+<text x="595" y="755" font-size="16" text-anchor="middle" fill="#222" font-weight="700">40</text>
+<line x1="636" y1="749" x2="696" y2="749" stroke="#555" stroke-width="9"/><line x1="637" y1="749" x2="695" y2="749" stroke="#f28c1b" stroke-width="7"/>
+<text x="706" y="755" font-size="16" text-anchor="start" fill="#222" font-weight="400">Ultrasonic Echo (GPIO21)</text>
+<text x="550" y="786" font-size="14" text-anchor="middle" fill="#555" font-weight="400">USB end</text>
+<rect x="40" y="816" width="330" height="214" rx="5" fill="#fafafa" stroke="#888" />
+<text x="56" y="846" font-size="19" text-anchor="start" fill="#222" font-weight="700">PCA9685 (I2C 0x40)</text>
+<text x="56" y="878" font-size="16" text-anchor="start" fill="#222" font-weight="700">ch 4</text>
+<text x="354" y="878" font-size="16" text-anchor="end" fill="#222" font-weight="400">Servo</text>
+<text x="56" y="906" font-size="16" text-anchor="start" fill="#222" font-weight="700">ch 8, 13</text>
+<text x="354" y="906" font-size="16" text-anchor="end" fill="#222" font-weight="400">Driver ENA, ENB</text>
+<text x="56" y="934" font-size="16" text-anchor="start" fill="#222" font-weight="700">ch 9 to 12</text>
+<text x="354" y="934" font-size="16" text-anchor="end" fill="#222" font-weight="400">Driver IN1 to IN4</text>
+<text x="56" y="962" font-size="16" text-anchor="start" fill="#222" font-weight="700">ch 15 GND, V+</text>
+<text x="354" y="962" font-size="16" text-anchor="end" fill="#222" font-weight="400">Line sensor power (5 V)</text>
+<text x="56" y="990" font-size="16" text-anchor="start" fill="#222" font-weight="700">OE</text>
+<text x="354" y="990" font-size="16" text-anchor="end" fill="#222" font-weight="400">Not connected</text>
+<rect x="385" y="816" width="330" height="214" rx="5" fill="#fafafa" stroke="#888" />
+<text x="401" y="846" font-size="19" text-anchor="start" fill="#222" font-weight="700">Power</text>
+<text x="401" y="878" font-size="16" text-anchor="start" fill="#222" font-weight="700">Battery</text>
+<text x="699" y="878" font-size="16" text-anchor="end" fill="#222" font-weight="400">7.4 V to motor driver</text>
+<text x="401" y="906" font-size="16" text-anchor="start" fill="#222" font-weight="700">Driver USB 5 V</text>
+<text x="699" y="906" font-size="16" text-anchor="end" fill="#222" font-weight="400">Pi micro-USB</text>
+<text x="401" y="934" font-size="16" text-anchor="start" fill="#222" font-weight="700">Pi pins 2, 4</text>
+<text x="699" y="934" font-size="16" text-anchor="end" fill="#222" font-weight="400">PCA V+ and VCC</text>
+<text x="401" y="962" font-size="16" text-anchor="start" fill="#222" font-weight="700">PCA V+</text>
+<text x="699" y="962" font-size="16" text-anchor="end" fill="#222" font-weight="400">Servo, line sensors</text>
+<text x="401" y="990" font-size="16" text-anchor="start" fill="#222" font-weight="700">Pi pin 17</text>
+<text x="699" y="990" font-size="16" text-anchor="end" fill="#222" font-weight="400">Ultrasonic only</text>
+<rect x="730" y="816" width="330" height="214" rx="5" fill="#fafafa" stroke="#888" />
+<text x="746" y="846" font-size="19" text-anchor="start" fill="#222" font-weight="700">Breadboard A (3.3 V)</text>
+<text x="746" y="878" font-size="16" text-anchor="start" fill="#222" font-weight="700">Feed</text>
+<text x="1044" y="878" font-size="16" text-anchor="end" fill="#222" font-weight="400">Pi pin 1</text>
+<text x="746" y="906" font-size="16" text-anchor="start" fill="#222" font-weight="700">Green</text>
+<text x="1044" y="906" font-size="16" text-anchor="end" fill="#222" font-weight="400">Left speed sensor VCC</text>
+<text x="746" y="934" font-size="16" text-anchor="start" fill="#222" font-weight="700">Green</text>
+<text x="1044" y="934" font-size="16" text-anchor="end" fill="#222" font-weight="400">Right speed sensor VCC</text>
+<text x="746" y="962" font-size="16" text-anchor="start" fill="#222" font-weight="700">2 holes free</text>
+<text x="1044" y="962" font-size="16" text-anchor="end" fill="#222" font-weight="400">I2C module, buzzer</text>
+<text x="746" y="990" font-size="16" text-anchor="start" fill="#222" font-weight="700"></text>
+<text x="1044" y="990" font-size="16" text-anchor="end" fill="#222" font-weight="400"></text>
+<rect x="40" y="1048" width="1020" height="58" rx="5" fill="#fff4e0" stroke="#d99a2b" />
+<text x="56" y="1072" font-size="16" text-anchor="start" fill="#222" font-weight="700">Before power: line sensors run on 5 V. Keep their 5-pin plug (29 to 37) off the Pi</text>
+<text x="56" y="1094" font-size="16" text-anchor="start" fill="#222" font-weight="400">until their outputs are measured at 3.3 V or less, or their VCC is moved to breadboard A.</text></svg>

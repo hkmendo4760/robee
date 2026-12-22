@@ -97,6 +97,23 @@ check("phase wheels", [wheels[p] for p in range(1, 8)],
       [(-55, 55), (45, 45), (55, -55), (45, 45), (55, -55), (45, 45), (-55, 55)])
 check("back to cruise", (st.phase, st.tgt_l, st.tgt_r), (0, 45, 45))
 
+# ---- obstacle_step: too close during the maneuver -------------------------
+for phase in (2, 4, 6):
+    st = fresh()
+    st.mode, st.phase, st.timer_ms, st.cur_l, st.cur_r = 2, phase, 500, 45, 45
+    lib.obstacle_step(st, 14, 50)
+    check(f"phase {phase} at 14 cm stops",
+          (pilot.MODE_NAMES[st.mode], st.phase, st.tgt_l, st.tgt_r, st.cur_l, st.cur_r),
+          ("MANUAL", 0, 0, 0, 0, 0))
+st = fresh()
+st.mode, st.phase, st.timer_ms = 2, 2, 500
+lib.obstacle_step(st, 15, 50)
+check("phase 2 at 15 cm keeps going", (st.mode, st.phase, st.tgt_l), (2, 2, 45))
+st = fresh()
+st.mode, st.phase, st.timer_ms = 2, 1, 500
+lib.obstacle_step(st, 5, 50)
+check("pivot at 5 cm keeps turning", (st.mode, st.phase, st.tgt_l), (2, 1, -55))
+
 # ---- pilot_step: filter + follow + ramp -----------------------------------
 st = fresh()
 cm = lib.pilot_step(st, ord("T"), 3499, 50)          # 60 cm, history 60,999,999

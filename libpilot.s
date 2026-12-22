@@ -27,7 +27,7 @@
         .syntax unified
         .text
 
-@ ---- state struct: 26 x 32-bit ints = 104 bytes (see ICD section 3) ------
+@ ---- state struct: 27 x 32-bit ints = 108 bytes (see ICD section 3) ------
         .equ MODE,       0      @ 0 FOLLOW, 1 MANUAL, 2 OBSTACLE
         .equ PHASE,      4      @ obstacle maneuver phase 0..7
         .equ TIMER,      8      @ ms left in the current phase
@@ -55,7 +55,8 @@
         .equ MAX_REV,   92      @ follow mode reverse limit
         .equ LOST_CM,   96      @ farther than this = no box, stop
         .equ DEAD_CM,  100      @ +/- band around target with no motion
-        .equ ST_SIZE,  104
+        .equ STOP_CM,  104      @ obstacle maneuver: closer than this = stop
+        .equ ST_SIZE,  108
 
         .equ MODE_FOLLOW,   0
         .equ MODE_MANUAL,   1
@@ -307,6 +308,7 @@ ac_done:
 @
 @ Phases 1-3 move the car sideways off the line, 4 passes the obstacle,
 @ 5-7 mirror 1-3 back onto the line. No encoders, so turns are timed.
+@ In the forward phases (2, 4, 6), cm < stop_cm stops at once -> MANUAL.
 @ ---------------------------------------------------------------------------
         .global obstacle_step
         .type   obstacle_step, %function
@@ -328,6 +330,12 @@ obstacle_step:
         b       os_apply
 
 os_maneuver:
+        tst     r5, #1
+        bne     os_timer                @ odd phase = pivoting, no check
+        ldr     r3, [r4, #STOP_CM]
+        cmp     r1, r3
+        blt     os_stop                 @ about to hit something
+os_timer:
         ldr     r3, [r4, #TIMER]
         sub     r3, r3, r2              @ timer -= dt
         str     r3, [r4, #TIMER]
@@ -356,6 +364,16 @@ os_straight:
         ldr     r3, [r4, #CRUISE]       @ both wheels forward, constant speed
         str     r3, [r4, #TGT_L]
         str     r3, [r4, #TGT_R]
+        b       os_done
+os_stop:
+        mov     r3, #MODE_MANUAL        @ give up and wait for a key
+        str     r3, [r4, #MODE]
+        mov     r3, #0
+        str     r3, [r4, #PHASE]
+        str     r3, [r4, #TGT_L]
+        str     r3, [r4, #TGT_R]
+        str     r3, [r4, #CUR_L]        @ skip the ramp: stop right now
+        str     r3, [r4, #CUR_R]
         b       os_done
 os_left:
         ldr     r3, [r4, #TURN]         @ pivot left: right fwd, left back
@@ -419,6 +437,7 @@ defaults:
         .word   45                              @ max_rev %
         .word   150                             @ lost_cm
         .word   3                               @ dead_cm
+        .word   15                              @ stop_cm
 
 @ ---------------------------------------------------------------------------
 @ int pilot_step(state *st, int key, int echo_us, int dt_ms)

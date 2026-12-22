@@ -13,7 +13,7 @@ FIELDS = [
     # tuning values
     "target_cm", "obs_cm", "cruise", "turn", "step",
     "t_turn", "t_side", "t_pass",
-    "kp", "min_spd", "max_fwd", "max_rev", "lost_cm", "dead_cm",
+    "kp", "min_spd", "max_fwd", "max_rev", "lost_cm", "dead_cm", "stop_cm",
 ]
 
 MODE_NAMES = {0: "FOLLOW", 1: "MANUAL", 2: "OBSTACLE"}
@@ -23,7 +23,7 @@ class PilotState(ctypes.Structure):
     _fields_ = [(name, ctypes.c_int32) for name in FIELDS]
 
 
-assert ctypes.sizeof(PilotState) == 104, "struct must be 104 bytes"
+assert ctypes.sizeof(PilotState) == 108, "struct must be 108 bytes"
 
 
 def load(path=None):

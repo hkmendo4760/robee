@@ -17,6 +17,7 @@ import time
 FULL = 0xFFFF          # 16-bit PCA9685 duty cycle
 ENA, IN1, IN2, IN3, IN4, ENB = 8, 9, 10, 11, 12, 13
 TRIG, ECHO = 20, 21
+FORWARD = -1           # -1: motor plugs run backward since the 2026-12-22 rebuild; 1 = normal
 
 
 class Car:
@@ -48,6 +49,7 @@ class Car:
     def drive(self, left, right):
         if self.swap:
             left, right = right, left
+        left, right = left * FORWARD, right * FORWARD
         self._motor(IN1, IN2, ENA, left)      # motor A
         self._motor(IN3, IN4, ENB, right)     # motor B
 

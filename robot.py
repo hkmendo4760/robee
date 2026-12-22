@@ -28,6 +28,8 @@ def main():
     ap.add_argument("--no-box", action="store_true", help="dry run with no echo at all")
     ap.add_argument("--mode", choices=["manual", "follow", "obstacle"], default="manual")
     ap.add_argument("--swap", action="store_true", help="swap left and right motors")
+    ap.add_argument("--trim", type=int, default=0, choices=range(-50, 51), metavar="PCT",
+                    help="fix curving: + slows the left wheel, - slows the right (percent)")
     ap.add_argument("--period", type=float, default=0.05, help="loop time in seconds")
     ap.add_argument("--set", action="append", default=[], metavar="FIELD=VALUE")
     args = ap.parse_args()
@@ -45,7 +47,7 @@ def main():
     elif args.mode == "obstacle":
         lib.apply_cmd(st, ord("O"))
 
-    car = hw.FakeCar(box=not args.no_box) if args.dry_run else hw.Car(swap_sides=args.swap)
+    car = hw.FakeCar(box=not args.no_box) if args.dry_run else hw.Car(swap_sides=args.swap, trim=args.trim)
 
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     sock.bind(("", UDP_PORT))

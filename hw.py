@@ -21,13 +21,14 @@ FORWARD = -1           # -1: motor plugs run backward since the 2026-12-22 rebui
 
 
 class Car:
-    def __init__(self, swap_sides=False):
+    def __init__(self, swap_sides=False, trim=0):
         from gpiozero import OutputDevice, InputDevice
         import busio
         from board import SCL, SDA
         from adafruit_pca9685 import PCA9685
 
         self.swap = swap_sides
+        self.trim = trim                     # % to slow one wheel: + left, - right
         self.pwm = PCA9685(busio.I2C(SCL, SDA))
         self.pwm.frequency = 50
         self.trig, self.echo = OutputDevice(TRIG), InputDevice(ECHO)
@@ -49,6 +50,10 @@ class Car:
     def drive(self, left, right):
         if self.swap:
             left, right = right, left
+        if self.trim > 0:
+            left = int(left * (100 - self.trim) / 100)
+        elif self.trim < 0:
+            right = int(right * (100 + self.trim) / 100)
         left, right = left * FORWARD, right * FORWARD
         self._motor(IN1, IN2, ENA, left)      # motor A
         self._motor(IN3, IN4, ENB, right)     # motor B

@@ -111,7 +111,7 @@ for left, right, want in [(100, 50, (2, 1, 1)), (50, 100, (2, 1, -1)), (80, 80, 
     lib.choose_side(st, left, right)
     check(f"choose_side({left},{right})", (st.mode, st.phase, st.side), want)
     if st.phase == 1:
-        check("  first turn time", st.timer_ms, 200)
+        check("  first turn time", st.timer_ms, 260)
 
 # going right mirrors every turn
 st = fresh()

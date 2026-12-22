@@ -8,7 +8,7 @@ import time
 import hw
 from distance_test import to_cm
 
-LEFT, CENTER, RIGHT = 150, 90, 30    # head angles: 60 degrees each way, to see past a wide object
+LEFT, CENTER, RIGHT = 130, 90, 45    # head angles: any farther left hits the battery box
 SETTLE = 0.6                         # seconds for the head to stop moving
 PINGS = 5                            # readings per side; we keep the middle one
 FAR = 400                            # no echo = nothing in range

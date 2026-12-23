@@ -71,7 +71,7 @@ def main():
                 print("STOP", flush=True)
             if finished:
                 if text and command != "STOP":
-                    print(f"heard: {text:28} -> {command or '(ignored)'}", flush=True)
+                    print(f"heard: {voice_test.spell(text):28} -> {command or '(ignored)'}", flush=True)
                 if command and command != "STOP":
                     driver.do(command)
                 stopped = False

@@ -39,34 +39,39 @@ def to_command(text):
     return COMMANDS.get(after_name)
 
 
-def main():
+def hear(wav=None):
+    """Yield (text, finished) as you talk. finished is True once you pause."""
     vosk.SetLogLevel(-1)                     # hide Vosk's startup chatter
     print("Loading the model...", flush=True)
     ears = vosk.KaldiRecognizer(vosk.Model(MODEL), RATE, json.dumps(PHRASES))
-    if len(sys.argv) < 2:
+    mic = None
+    if wav:
+        sound = open(wav, "rb")
+        sound.read(44)                       # skip the WAV header
+    else:
         mic = subprocess.Popen(["arecord", "-q", "-D", MIC, "-f", "S16_LE", "-r", str(RATE),
                                 "-c", "1", "-t", "raw"], stdout=subprocess.PIPE)
         sound = mic.stdout
-    else:
-        mic = None
-        sound = open(sys.argv[1], "rb")
-        sound.read(44)                       # skip the WAV header
     print('Listening. Say "Hey Robee, go forward". Ctrl+C stops.', flush=True)
     try:
         while data := sound.read(CHUNK):
             if ears.AcceptWaveform(data):    # True when you pause: the phrase is done
-                show(json.loads(ears.Result())["text"])
-        show(json.loads(ears.FinalResult())["text"])
-    except KeyboardInterrupt:
-        print("\ndone")
+                yield json.loads(ears.Result())["text"], True
+            else:                            # still talking: best guess so far
+                yield json.loads(ears.PartialResult())["partial"], False
+        yield json.loads(ears.FinalResult())["text"], True
     finally:
         if mic:
             mic.terminate()
 
 
-def show(text):
-    if text:
-        print(f"heard: {text:28} -> {to_command(text) or '(ignored)'}", flush=True)
+def main():
+    try:
+        for text, finished in hear(*sys.argv[1:2]):
+            if text and finished:
+                print(f"heard: {text:28} -> {to_command(text) or '(ignored)'}", flush=True)
+    except KeyboardInterrupt:
+        print("\ndone")
 
 
 if __name__ == "__main__":

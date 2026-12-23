@@ -39,6 +39,11 @@ def to_command(text):
     return COMMANDS.get(after_name)
 
 
+def spell(text):
+    """Show the name the way we spell it."""
+    return text.replace(NAME, "robee")
+
+
 def hear(wav=None):
     """Yield (text, finished) as you talk. finished is True once you pause."""
     vosk.SetLogLevel(-1)                     # hide Vosk's startup chatter
@@ -69,7 +74,7 @@ def main():
     try:
         for text, finished in hear(*sys.argv[1:2]):
             if text and finished:
-                print(f"heard: {text:28} -> {to_command(text) or '(ignored)'}", flush=True)
+                print(f"heard: {spell(text):28} -> {to_command(text) or '(ignored)'}", flush=True)
     except KeyboardInterrupt:
         print("\ndone")
 

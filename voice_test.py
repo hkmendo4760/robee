@@ -9,6 +9,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 
 import vosk
 
@@ -27,6 +28,7 @@ COMMANDS = {                         # what you say -> what Robee should do
 }
 # the only phrases Vosk listens for; anything else becomes [unk] (unknown)
 PHRASES = [NAME, "hey " + NAME, *COMMANDS, "[unk]"]
+WAIT = 3                             # seconds Robee keeps listening after you say only its name
 
 
 def to_command(text):
@@ -37,6 +39,31 @@ def to_command(text):
         return None                          # not talking to Robee
     after_name = text.split(NAME, 1)[1].strip()
     return COMMANDS.get(after_name)
+
+
+class Attention:
+    """Remembers the name, so "Hey Robee" ... pause ... "go forward" still works."""
+
+    def __init__(self):
+        self.called = float("-inf")          # when you last said only the name
+        self.began = None                    # when the current phrase started
+
+    def command(self, text, finished):
+        """Like to_command, but the name may have come in the phrase before."""
+        now = time.monotonic()
+        if text and self.began is None:
+            self.began = now
+        command = to_command(text)
+        if not finished:
+            return command
+        if command is None and text and self.began - self.called < WAIT:
+            command = to_command(NAME + " " + text)      # as if you had said the name again
+        if command:
+            self.called = float("-inf")      # one name, one command
+        elif text.split()[-1:] == [NAME]:
+            self.called = now
+        self.began = None
+        return command
 
 
 def find_mic():
@@ -51,6 +78,12 @@ def find_mic():
 def spell(text):
     """Show the name the way we spell it."""
     return text.replace(NAME, "robee")
+
+
+def report(text, command):
+    """One line for the screen: what was heard and what it means."""
+    nothing = "(listening)" if text.split()[-1:] == [NAME] else "(ignored)"
+    return f"heard: {spell(text):28} -> {command or nothing}"
 
 
 def hear(wav=None):
@@ -80,10 +113,12 @@ def hear(wav=None):
 
 
 def main():
+    attention = Attention()
     try:
         for text, finished in hear(*sys.argv[1:2]):
+            command = attention.command(text, finished)
             if text and finished:
-                print(f"heard: {spell(text):28} -> {to_command(text) or '(ignored)'}", flush=True)
+                print(report(text, command), flush=True)
     except KeyboardInterrupt:
         print("\ndone")
 

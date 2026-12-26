@@ -58,20 +58,21 @@ def main():
     # own session: Ctrl+C reaches only this program, which then stops robot.py once
     robot = subprocess.Popen(ROBOT, cwd=HERE, stdout=subprocess.DEVNULL, start_new_session=True)
     driver = Driver()
+    attention = voice_test.Attention()
     stopped = False                                  # already stopped during this phrase?
     try:
         for text, finished in voice_test.hear():
             if robot.poll() is not None:
                 print("robot.py quit, so there is nothing to drive")
                 break
-            command = voice_test.to_command(text)
+            command = attention.command(text, finished)
             if command == "STOP" and not stopped:
                 driver.do("STOP")                    # don't wait for the end of the phrase
                 stopped = True
                 print("STOP", flush=True)
             if finished:
                 if text and command != "STOP":
-                    print(f"heard: {voice_test.spell(text):28} -> {command or '(ignored)'}", flush=True)
+                    print(voice_test.report(text, command), flush=True)
                 if command and command != "STOP":
                     driver.do(command)
                 stopped = False

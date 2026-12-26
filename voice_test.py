@@ -6,13 +6,13 @@ The wheels never turn: this file does not touch the motors.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 
 import vosk
 
 MODEL = os.path.expanduser("~/voice/vosk-model-small-en-us-0.15")
-MIC = "plughw:MICROPHONE"            # the mic's name from: arecord -l
 RATE = 16000                         # samples per second
 CHUNK = 4000                         # bytes per bite: 2000 samples = 1/8 second
 
@@ -39,6 +39,15 @@ def to_command(text):
     return COMMANDS.get(after_name)
 
 
+def find_mic():
+    """Return the first microphone the Pi lists, so any USB mic works."""
+    listing = subprocess.run(["arecord", "-l"], capture_output=True, text=True).stdout
+    match = re.search(r"^card \d+: (\S+) \[", listing, re.MULTILINE)
+    if not match:
+        raise SystemExit("No microphone found. Plug one in and check: arecord -l")
+    return "plughw:" + match.group(1)
+
+
 def spell(text):
     """Show the name the way we spell it."""
     return text.replace(NAME, "robee")
@@ -54,7 +63,7 @@ def hear(wav=None):
         sound = open(wav, "rb")
         sound.read(44)                       # skip the WAV header
     else:
-        mic = subprocess.Popen(["arecord", "-q", "-D", MIC, "-f", "S16_LE", "-r", str(RATE),
+        mic = subprocess.Popen(["arecord", "-q", "-D", find_mic(), "-f", "S16_LE", "-r", str(RATE),
                                 "-c", "1", "-t", "raw"], stdout=subprocess.PIPE)
         sound = mic.stdout
     print('Listening. Say "Hey Robee, go forward". Ctrl+C stops.', flush=True)

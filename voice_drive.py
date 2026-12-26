@@ -58,6 +58,7 @@ def main():
     # own session: Ctrl+C reaches only this program, which then stops robot.py once
     robot = subprocess.Popen(ROBOT, cwd=HERE, stdout=subprocess.DEVNULL, start_new_session=True)
     driver = Driver()
+    face = voice_test.Face()
     attention = voice_test.Attention()
     stopped = False                                  # already stopped during this phrase?
     try:
@@ -76,6 +77,8 @@ def main():
                 if command and command != "STOP":
                     driver.do(command)
                 stopped = False
+            if feeling := voice_test.mood(text, command, finished):
+                face.show(feeling)                   # after the wheels: stopping comes first
     except KeyboardInterrupt:
         print("\nstopping")
     finally:
@@ -84,6 +87,7 @@ def main():
         if robot.poll() is None:
             robot.send_signal(signal.SIGINT)             # robot.py turns the motors off
             robot.wait(timeout=5)
+        face.close()
 
 
 if __name__ == "__main__":

@@ -13,6 +13,8 @@ import time
 
 import vosk
 
+from face import Face
+
 MODEL = os.path.expanduser("~/voice/vosk-model-small-en-us-0.15")
 RATE = 16000                         # samples per second
 CHUNK = 4000                         # bytes per bite: 2000 samples = 1/8 second
@@ -86,6 +88,15 @@ def report(text, command):
     return f"heard: {spell(text):28} -> {command or nothing}"
 
 
+def mood(text, command, finished):
+    """Which face to show, or None to leave the face alone."""
+    if command and (finished or command == "STOP"):
+        return command
+    if finished:
+        return "LISTEN" if text.split()[-1:] == [NAME] else "REST" if text else None
+    return "LISTEN" if NAME in text.split() else None
+
+
 def hear(wav=None):
     """Yield (text, finished) as you talk. finished is True once you pause."""
     vosk.SetLogLevel(-1)                     # hide Vosk's startup chatter
@@ -114,13 +125,18 @@ def hear(wav=None):
 
 def main():
     attention = Attention()
+    face = Face()
     try:
         for text, finished in hear(*sys.argv[1:2]):
             command = attention.command(text, finished)
+            if feeling := mood(text, command, finished):
+                face.show(feeling)
             if text and finished:
                 print(report(text, command), flush=True)
     except KeyboardInterrupt:
         print("\ndone")
+    finally:
+        face.close()
 
 
 if __name__ == "__main__":

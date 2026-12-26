@@ -11,7 +11,7 @@ A Raspberry Pi 3 B+ runs it. ARM assembly makes the driving decisions, and Pytho
 | Drive by voice | Say "hey robee, go forward". Works offline |
 | Follow you | Keeps about 30 cm away |
 | Avoid obstacles | Stops, looks both ways, takes the roomier side |
-| Show a face | Small OLED screen (test program so far) |
+| Show a face | Small OLED screen that reacts to what you say |
 
 ## Wiring
 
@@ -30,6 +30,7 @@ Pin by pin: [wiring_diagram.svg](wiring_diagram.svg)
 | `test_pilot.py` | Python | Unit tests for every assembly function |
 | `voice_test.py` | Python | Listens to a USB mic and prints the command heard (offline, uses Vosk; motors never run) |
 | `voice_drive.py` | Python | Drives by voice: starts `robot.py` and sends it app letters; every move stops by itself |
+| `face.py` | Python | Robee's face: reacts to what the voice programs heard |
 | `oled_test.py` | Python | Draws a blinking face on the SSD1306 screen (I2C 0x3C; nothing moves) |
 | `send_key.py` | Python | Send an app key without the phone |
 | `Makefile` | make | Build `libpilot.so`, run tests, run the car |

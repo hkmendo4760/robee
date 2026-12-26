@@ -1,4 +1,25 @@
-# Robot car source - CSCI 212 Final Project
+# Robee
+
+A homemade robot car. It drives from a phone app or by voice, follows you,
+and steers around things in its way.
+
+A Raspberry Pi 3 B+ runs it. ARM assembly makes the driving decisions, and Python handles the hardware.
+
+| Robee can | How |
+|---|---|
+| Drive from a phone | OSOYOO app over Wi-Fi |
+| Drive by voice | Say "hey robee, go forward". Works offline |
+| Follow you | Keeps about 30 cm away |
+| Avoid obstacles | Stops, looks both ways, takes the roomier side |
+| Show a face | Small OLED screen (test program so far) |
+
+## Wiring
+
+![Robee block diagram](block_diagram.svg)
+
+Pin by pin: [wiring_diagram.svg](wiring_diagram.svg)
+
+## Files
 
 | File | Language | Role |
 |---|---|---|
@@ -30,7 +51,7 @@ While `make dry` runs, send keys from a second shell, `python3 send_key.py O`, o
 
 ```
 make run        # starts in MANUAL, drive with the app
-make follow     # starts in FOLLOW (Part 1)
+make follow     # starts in FOLLOW
 ```
 
 App keys: **F8 (O)** toggles obstacle mode on and off, **F7 (T)** toggles follow mode,
@@ -60,4 +81,4 @@ python3 robot.py --mode obstacle --set t_turn=500 --set t_side=650
 | t_first | 260 | ms for the first turn, which starts from a stop |
 | stop_cm | 15 | just after the first turn: closer than this = stop and look again |
 
-Each run writes `logs/run_<date>_<time>.csv` (distance, mode, phase, targets, wheel speeds) for the results section.
+Each run writes `logs/run_<date>_<time>.csv` (distance, mode, phase, targets, wheel speeds).

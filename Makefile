@@ -1,4 +1,4 @@
-# CSCI 212 Final Project - robot car
+# Robee - Raspberry Pi robot car
 # Builds the ARM assembly decision code into a shared library that
 # robot.py loads with ctypes. Needs 32-bit Raspberry Pi OS.
 

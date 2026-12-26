@@ -6,7 +6,7 @@ ultrasonic echo, call pilot_step() in ARM assembly, apply the wheel speeds
 it chose. Python moves data only; every decision is made in libpilot.s.
 
     python3 robot.py                      real car, starts in MANUAL
-    python3 robot.py --mode follow        start in FOLLOW (Part 1)
+    python3 robot.py --mode follow        start in FOLLOW
     python3 robot.py --dry-run            no hardware, fake distances
     python3 robot.py --set t_turn=500     override a tuning value
 """

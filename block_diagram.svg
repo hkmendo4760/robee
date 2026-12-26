@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1710" height="960" viewBox="0 0 1710 960" font-family="Segoe UI, Arial, sans-serif"><title>Robee block diagram</title><rect width="1710" height="960" fill="#fff"/>
+<g fill="none">
+<path d="M400 110 V90 H1220 V110" stroke="#555" stroke-width="6"/><path d="M400 110 V90 H1220 V110" stroke="#d62728" stroke-width="4"/>
+<path d="M190 150 H250" stroke="#555" stroke-width="6"/><path d="M190 150 H250" stroke="#d62728" stroke-width="4"/>
+<path d="M190 180 H250" stroke="#555" stroke-width="6"/><path d="M190 180 H250" stroke="#222222" stroke-width="4"/>
+<path d="M190 265 H250" stroke="#555" stroke-width="6"/><path d="M190 265 H250" stroke="#d62728" stroke-width="4"/>
+<path d="M190 295 H250" stroke="#555" stroke-width="6"/><path d="M190 295 H250" stroke="#d62728" stroke-width="4"/>
+<path d="M190 325 H250" stroke="#555" stroke-width="6"/><path d="M190 325 H250" stroke="#222222" stroke-width="4"/>
+<path d="M450 155 H540" stroke="#555" stroke-width="6"/><path d="M450 155 H540" stroke="#6aa5d8" stroke-width="4"/>
+<path d="M450 185 H540" stroke="#555" stroke-width="6"/><path d="M450 185 H540" stroke="#6aa5d8" stroke-width="4"/>
+<path d="M450 215 H540" stroke="#555" stroke-width="6"/><path d="M450 215 H540" stroke="#6aa5d8" stroke-width="4"/>
+<path d="M450 245 H540" stroke="#555" stroke-width="6"/><path d="M450 245 H540" stroke="#6aa5d8" stroke-width="4"/>
+<path d="M450 275 H540" stroke="#555" stroke-width="6"/><path d="M450 275 H540" stroke="#6aa5d8" stroke-width="4"/>
+<path d="M450 305 H540" stroke="#555" stroke-width="6"/><path d="M450 305 H540" stroke="#6aa5d8" stroke-width="4"/>
+<path d="M275 470 V540" stroke="#555" stroke-width="6"/><path d="M275 470 V540" stroke="#9a9a9a" stroke-width="4"/>
+<path d="M305 470 V540" stroke="#555" stroke-width="6"/><path d="M305 470 V540" stroke="#9a9a9a" stroke-width="4"/>
+<path d="M395 470 V540" stroke="#555" stroke-width="6"/><path d="M395 470 V540" stroke="#9a9a9a" stroke-width="4"/>
+<path d="M425 470 V540" stroke="#555" stroke-width="6"/><path d="M425 470 V540" stroke="#9a9a9a" stroke-width="4"/>
+<path d="M730 150 H1100" stroke="#555" stroke-width="6"/><path d="M730 150 H1100" stroke="#d62728" stroke-width="4"/>
+<path d="M730 180 H1100" stroke="#555" stroke-width="6"/><path d="M730 180 H1100" stroke="#d62728" stroke-width="4"/>
+<path d="M730 250 H820" stroke="#555" stroke-width="6"/><path d="M730 250 H820" stroke="#222222" stroke-width="4"/>
+<path d="M730 280 H820" stroke="#555" stroke-width="6"/><path d="M730 280 H820" stroke="#d62728" stroke-width="4"/>
+<path d="M730 310 H820" stroke="#555" stroke-width="6"/><path d="M730 310 H820" stroke="#1f5fd0" stroke-width="4"/>
+<path d="M572 470 V540" stroke="#555" stroke-width="6"/><path d="M572 470 V540" stroke="#9a9a9a" stroke-width="4"/>
+<path d="M1010 250 H1100" stroke="#555" stroke-width="6"/><path d="M1010 250 H1100" stroke="#222222" stroke-width="4"/>
+<path d="M1010 280 H1100" stroke="#555" stroke-width="6"/><path d="M1010 280 H1100" stroke="#222222" stroke-width="4"/>
+<path d="M1010 310 H1100" stroke="#555" stroke-width="6"/><path d="M1010 310 H1100" stroke="#9a9a9a" stroke-width="4"/>
+<path d="M1010 340 H1100" stroke="#555" stroke-width="6"/><path d="M1010 340 H1100" stroke="#1f5fd0" stroke-width="4"/>
+<path d="M840 430 V500" stroke="#555" stroke-width="6"/><path d="M840 430 V500" stroke="#222222" stroke-width="4"/>
+<path d="M875 430 V500" stroke="#555" stroke-width="6"/><path d="M875 430 V500" stroke="#2e9e3f" stroke-width="4"/>
+<path d="M910 430 V500" stroke="#555" stroke-width="6"/><path d="M910 430 V500" stroke="#9a9a9a" stroke-width="4"/>
+<path d="M945 430 V500" stroke="#555" stroke-width="6"/><path d="M945 430 V500" stroke="#1f5fd0" stroke-width="4"/>
+<path d="M988 430 V640" stroke="#555" stroke-width="6"/><path d="M988 430 V640" stroke="#2e9e3f" stroke-width="4"/>
+<path d="M1010 670 H1100" stroke="#555" stroke-width="6"/><path d="M1010 670 H1100" stroke="#2e9e3f" stroke-width="4"/>
+<path d="M1220 730 V765" stroke="#555" stroke-width="6"/><path d="M1220 730 V765" stroke="#9a9a9a" stroke-width="4"/>
+<path d="M1340 150 H1430" stroke="#555" stroke-width="6"/><path d="M1340 150 H1430" stroke="#d62728" stroke-width="4"/>
+<path d="M1340 180 H1430" stroke="#555" stroke-width="6"/><path d="M1340 180 H1430" stroke="#f2c200" stroke-width="4"/>
+<path d="M1340 210 H1430" stroke="#555" stroke-width="6"/><path d="M1340 210 H1430" stroke="#f28c1b" stroke-width="4"/>
+<path d="M1340 240 H1430" stroke="#555" stroke-width="6"/><path d="M1340 240 H1430" stroke="#222222" stroke-width="4"/>
+<path d="M1340 350 H1430" stroke="#555" stroke-width="6"/><path d="M1340 350 H1430" stroke="#f2c200" stroke-width="4"/>
+<path d="M1340 380 H1430" stroke="#555" stroke-width="6"/><path d="M1340 380 H1430" stroke="#1f5fd0" stroke-width="4"/>
+<path d="M1340 410 H1430" stroke="#555" stroke-width="6"/><path d="M1340 410 H1430" stroke="#7b3fc4" stroke-width="4"/>
+<path d="M1340 440 H1430" stroke="#555" stroke-width="6"/><path d="M1340 440 H1430" stroke="#12908e" stroke-width="4"/>
+<path d="M1340 470 H1430" stroke="#555" stroke-width="6"/><path d="M1340 470 H1430" stroke="#8a5a2b" stroke-width="4"/>
+<path d="M1340 585 H1430" stroke="#555" stroke-width="6"/><path d="M1340 585 H1430" stroke="#ffffff" stroke-width="4"/>
+<path d="M1340 615 H1430" stroke="#555" stroke-width="6"/><path d="M1340 615 H1430" stroke="#ffffff" stroke-width="4"/>
+<path d="M1340 645 H1430" stroke="#555" stroke-width="6"/><path d="M1340 645 H1430" stroke="#222222" stroke-width="4"/>
+<path d="M1340 675 H1430" stroke="#555" stroke-width="6"/><path d="M1340 675 H1430" stroke="#222222" stroke-width="4"/>
+<path d="M880 720 V860 H1500 V730" stroke="#555" stroke-width="6"/><path d="M880 720 V860 H1500 V730" stroke="#2e9e3f" stroke-width="4"/>
+<path d="M910 720 V835 H1470 V730" stroke="#555" stroke-width="6"/><path d="M910 720 V835 H1470 V730" stroke="#2e9e3f" stroke-width="4"/>
+<path d="M672 470 V920 H1680 V375 H1630" stroke="#555" stroke-width="6"/><path d="M672 470 V920 H1680 V375 H1630" stroke="#d62728" stroke-width="4"/>
+<path d="M692 470 V895 H1655 V405 H1630" stroke="#555" stroke-width="6"/><path d="M692 470 V895 H1655 V405 H1630" stroke="#222222" stroke-width="4"/>
+</g>
+<rect x="30" y="125" width="160" height="80" rx="9" fill="#fde9e9" stroke="#d62728" stroke-width="2"/>
+<rect x="30" y="245" width="160" height="100" rx="9" fill="#f3f3f3" stroke="#666" stroke-width="2"/>
+<rect x="250" y="110" width="200" height="360" rx="9" fill="#eef2f7" stroke="#333" stroke-width="2"/>
+<rect x="235" y="540" width="110" height="70" rx="9" fill="#fff6e0" stroke="#c89400" stroke-width="2"/>
+<rect x="355" y="540" width="110" height="70" rx="9" fill="#fff6e0" stroke="#c89400" stroke-width="2"/>
+<rect x="540" y="110" width="190" height="360" rx="9" fill="#e6f0fb" stroke="#1f77b4" stroke-width="2"/>
+<rect x="520" y="540" width="105" height="70" rx="9" fill="#fff6e0" stroke="#c89400" stroke-width="2"/>
+<rect x="820" y="215" width="190" height="215" rx="9" fill="#e9f7f7" stroke="#12908e" stroke-width="2"/>
+<rect x="820" y="500" width="145" height="75" rx="9" fill="#f4ecfb" stroke="#8a56c2" stroke-width="2"/>
+<rect x="820" y="640" width="190" height="80" rx="9" fill="#fafafa" stroke="#888" stroke-width="2"/>
+<rect x="1100" y="110" width="240" height="620" rx="9" fill="#e8f6ea" stroke="#2ca02c" stroke-width="2"/>
+<rect x="1130" y="765" width="180" height="45" rx="9" fill="#f4ecfb" stroke="#8a56c2" stroke-width="2"/>
+<rect x="1430" y="125" width="200" height="170" rx="9" fill="#f4ecfb" stroke="#8a56c2" stroke-width="2"/>
+<rect x="1430" y="325" width="200" height="205" rx="9" fill="#f4ecfb" stroke="#8a56c2" stroke-width="2"/>
+<rect x="1430" y="560" width="200" height="170" rx="9" fill="#f4ecfb" stroke="#8a56c2" stroke-width="2"/>
+<rect x="30" y="650" width="580" height="285" rx="9" fill="#fafafa" stroke="#ccc" stroke-width="2"/>
+<text x="30" y="42" font-size="26" text-anchor="start" font-weight="700" fill="#222">Robee block diagram, as built 2026-12-25</text>
+<text x="30" y="66" font-size="15" text-anchor="start" font-weight="400" fill="#555">Each line is a wire or cable. Pi wires are drawn in their real colors.</text>
+<text x="780" y="80" font-size="15" text-anchor="middle" font-weight="400" fill="#222">Driver USB 5 V powers the Pi</text>
+<text x="110" y="158" font-size="17" text-anchor="middle" font-weight="700" fill="#222">Battery</text>
+<text x="110" y="182" font-size="15" text-anchor="middle" font-weight="400" fill="#222">2 x 18650, 7.4 V</text>
+<text x="110" y="290" font-size="17" text-anchor="middle" font-weight="700" fill="#222">Voltage</text>
+<text x="110" y="312" font-size="17" text-anchor="middle" font-weight="700" fill="#222">meter</text>
+<text x="258" y="270" font-size="15" text-anchor="start" font-weight="400" fill="#222">VT</text>
+<text x="258" y="300" font-size="15" text-anchor="start" font-weight="400" fill="#222">VCC</text>
+<text x="258" y="330" font-size="15" text-anchor="start" font-weight="400" fill="#222">GND</text>
+<text x="258" y="155" font-size="15" text-anchor="start" font-weight="400" fill="#222">VIN</text>
+<text x="258" y="185" font-size="15" text-anchor="start" font-weight="400" fill="#222">GND</text>
+<text x="350" y="375" font-size="18" text-anchor="middle" font-weight="700" fill="#222">Motor driver</text>
+<text x="350" y="397" font-size="15" text-anchor="middle" font-weight="400" fill="#555">Model X</text>
+<text x="350" y="458" font-size="15" text-anchor="middle" font-weight="400" fill="#222">K1 to K4</text>
+<text x="442" y="160" font-size="15" text-anchor="end" font-weight="400" fill="#222">ENA</text>
+<text x="548" y="160" font-size="15" text-anchor="start" font-weight="400" fill="#222">ch 8</text>
+<text x="442" y="190" font-size="15" text-anchor="end" font-weight="400" fill="#222">IN1</text>
+<text x="548" y="190" font-size="15" text-anchor="start" font-weight="400" fill="#222">ch 9</text>
+<text x="442" y="220" font-size="15" text-anchor="end" font-weight="400" fill="#222">IN2</text>
+<text x="548" y="220" font-size="15" text-anchor="start" font-weight="400" fill="#222">ch 10</text>
+<text x="442" y="250" font-size="15" text-anchor="end" font-weight="400" fill="#222">IN3</text>
+<text x="548" y="250" font-size="15" text-anchor="start" font-weight="400" fill="#222">ch 11</text>
+<text x="442" y="280" font-size="15" text-anchor="end" font-weight="400" fill="#222">IN4</text>
+<text x="548" y="280" font-size="15" text-anchor="start" font-weight="400" fill="#222">ch 12</text>
+<text x="442" y="310" font-size="15" text-anchor="end" font-weight="400" fill="#222">ENB</text>
+<text x="548" y="310" font-size="15" text-anchor="start" font-weight="400" fill="#222">ch 13</text>
+<text x="290" y="570" font-size="16" text-anchor="middle" font-weight="700" fill="#222">Side A</text>
+<text x="290" y="592" font-size="15" text-anchor="middle" font-weight="400" fill="#222">right motors</text>
+<text x="410" y="570" font-size="16" text-anchor="middle" font-weight="700" fill="#222">Side B</text>
+<text x="410" y="592" font-size="15" text-anchor="middle" font-weight="400" fill="#222">left motors</text>
+<text x="635" y="375" font-size="18" text-anchor="middle" font-weight="700" fill="#222">PCA9685</text>
+<text x="635" y="397" font-size="15" text-anchor="middle" font-weight="400" fill="#555">I2C 0x40</text>
+<text x="722" y="155" font-size="15" text-anchor="end" font-weight="400" fill="#222">V+</text>
+<text x="1108" y="155" font-size="15" text-anchor="start" font-weight="400" fill="#222">pin 2: 5 V</text>
+<text x="722" y="185" font-size="15" text-anchor="end" font-weight="400" fill="#222">VCC</text>
+<text x="1108" y="185" font-size="15" text-anchor="start" font-weight="400" fill="#222">pin 4: 5 V</text>
+<text x="722" y="255" font-size="15" text-anchor="end" font-weight="400" fill="#222">GND</text>
+<text x="828" y="255" font-size="15" text-anchor="start" font-weight="400" fill="#222">GND</text>
+<text x="722" y="285" font-size="15" text-anchor="end" font-weight="400" fill="#222">SCL</text>
+<text x="828" y="285" font-size="15" text-anchor="start" font-weight="400" fill="#222">SCL</text>
+<text x="722" y="315" font-size="15" text-anchor="end" font-weight="400" fill="#222">SDA</text>
+<text x="828" y="315" font-size="15" text-anchor="start" font-weight="400" fill="#222">SDA</text>
+<text x="572" y="458" font-size="15" text-anchor="middle" font-weight="400" fill="#222">ch 4</text>
+<text x="682" y="458" font-size="15" text-anchor="middle" font-weight="400" fill="#222">ch 15</text>
+<text x="572" y="570" font-size="16" text-anchor="middle" font-weight="700" fill="#222">Servo</text>
+<text x="572" y="592" font-size="15" text-anchor="middle" font-weight="400" fill="#222">turns head</text>
+<text x="915" y="370" font-size="18" text-anchor="middle" font-weight="700" fill="#222">I2C board</text>
+<text x="915" y="391" font-size="15" text-anchor="middle" font-weight="400" fill="#555">3.3 V only</text>
+<text x="1002" y="255" font-size="15" text-anchor="end" font-weight="400" fill="#222">GND</text>
+<text x="1108" y="255" font-size="15" text-anchor="start" font-weight="400" fill="#222">pin 25: GND</text>
+<text x="1002" y="285" font-size="15" text-anchor="end" font-weight="400" fill="#222">GND</text>
+<text x="1108" y="285" font-size="15" text-anchor="start" font-weight="400" fill="#222">pin 9: GND</text>
+<text x="1002" y="315" font-size="15" text-anchor="end" font-weight="400" fill="#222">SCL</text>
+<text x="1108" y="315" font-size="15" text-anchor="start" font-weight="400" fill="#222">pin 5: SCL</text>
+<text x="1002" y="345" font-size="15" text-anchor="end" font-weight="400" fill="#222">SDA</text>
+<text x="1108" y="345" font-size="15" text-anchor="start" font-weight="400" fill="#222">pin 3: SDA</text>
+<text x="840" y="422" font-size="12" text-anchor="middle" font-weight="400" fill="#222">GND</text>
+<text x="875" y="422" font-size="12" text-anchor="middle" font-weight="400" fill="#222">VCC</text>
+<text x="910" y="422" font-size="12" text-anchor="middle" font-weight="400" fill="#222">SCL</text>
+<text x="945" y="422" font-size="12" text-anchor="middle" font-weight="400" fill="#222">SDA</text>
+<text x="988" y="422" font-size="12" text-anchor="middle" font-weight="400" fill="#222">VCC</text>
+<text x="892" y="532" font-size="17" text-anchor="middle" font-weight="700" fill="#222">Screen</text>
+<text x="892" y="555" font-size="15" text-anchor="middle" font-weight="400" fill="#555">OLED 0x3C</text>
+<text x="915" y="674" font-size="17" text-anchor="middle" font-weight="700" fill="#222">Breadboard A</text>
+<text x="915" y="698" font-size="15" text-anchor="middle" font-weight="400" fill="#555">3.3 V row</text>
+<text x="1108" y="675" font-size="15" text-anchor="start" font-weight="400" fill="#222">pin 1: 3.3 V</text>
+<text x="1220" y="132" font-size="12" text-anchor="middle" font-weight="400" fill="#d62728">micro-USB power</text>
+<text x="1220" y="510" font-size="19" text-anchor="middle" font-weight="700" fill="#222">Raspberry Pi</text>
+<text x="1220" y="533" font-size="15" text-anchor="middle" font-weight="400" fill="#555">3 B+</text>
+<text x="1220" y="720" font-size="15" text-anchor="middle" font-weight="400" fill="#222">USB</text>
+<text x="1220" y="793" font-size="16" text-anchor="middle" font-weight="700" fill="#222">USB microphone</text>
+<text x="1620" y="261" font-size="17" text-anchor="end" font-weight="700" fill="#222">Ultrasonic</text>
+<text x="1620" y="282" font-size="14" text-anchor="end" font-weight="400" fill="#555">the eyes</text>
+<text x="1332" y="155" font-size="15" text-anchor="end" font-weight="400" fill="#222">pin 17</text>
+<text x="1438" y="155" font-size="15" text-anchor="start" font-weight="400" fill="#222">VCC (3.3 V)</text>
+<text x="1332" y="185" font-size="15" text-anchor="end" font-weight="400" fill="#222">pin 38</text>
+<text x="1438" y="185" font-size="15" text-anchor="start" font-weight="400" fill="#222">Trig</text>
+<text x="1332" y="215" font-size="15" text-anchor="end" font-weight="400" fill="#222">pin 40</text>
+<text x="1438" y="215" font-size="15" text-anchor="start" font-weight="400" fill="#222">Echo</text>
+<text x="1332" y="245" font-size="15" text-anchor="end" font-weight="400" fill="#222">pin 39</text>
+<text x="1438" y="245" font-size="15" text-anchor="start" font-weight="400" fill="#222">GND</text>
+<text x="1620" y="496" font-size="17" text-anchor="end" font-weight="700" fill="#222">Line sensors</text>
+<text x="1620" y="517" font-size="14" text-anchor="end" font-weight="400" fill="#555">5 of them</text>
+<text x="1332" y="355" font-size="15" text-anchor="end" font-weight="400" fill="#222">pin 29</text>
+<text x="1438" y="355" font-size="15" text-anchor="start" font-weight="400" fill="#222">Far left</text>
+<text x="1332" y="385" font-size="15" text-anchor="end" font-weight="400" fill="#222">pin 31</text>
+<text x="1438" y="385" font-size="15" text-anchor="start" font-weight="400" fill="#222">Left</text>
+<text x="1332" y="415" font-size="15" text-anchor="end" font-weight="400" fill="#222">pin 33</text>
+<text x="1438" y="415" font-size="15" text-anchor="start" font-weight="400" fill="#222">Middle</text>
+<text x="1332" y="445" font-size="15" text-anchor="end" font-weight="400" fill="#222">pin 35</text>
+<text x="1438" y="445" font-size="15" text-anchor="start" font-weight="400" fill="#222">Right</text>
+<text x="1332" y="475" font-size="15" text-anchor="end" font-weight="400" fill="#222">pin 37</text>
+<text x="1438" y="475" font-size="15" text-anchor="start" font-weight="400" fill="#222">Far right</text>
+<text x="1620" y="696" font-size="17" text-anchor="end" font-weight="700" fill="#222">Speed sensors</text>
+<text x="1620" y="717" font-size="14" text-anchor="end" font-weight="400" fill="#555">2 of them</text>
+<text x="1332" y="590" font-size="15" text-anchor="end" font-weight="400" fill="#222">pin 16</text>
+<text x="1438" y="590" font-size="15" text-anchor="start" font-weight="400" fill="#222">Right signal</text>
+<text x="1332" y="620" font-size="15" text-anchor="end" font-weight="400" fill="#222">pin 18</text>
+<text x="1438" y="620" font-size="15" text-anchor="start" font-weight="400" fill="#222">Left signal</text>
+<text x="1332" y="650" font-size="15" text-anchor="end" font-weight="400" fill="#222">pin 20</text>
+<text x="1438" y="650" font-size="15" text-anchor="start" font-weight="400" fill="#222">GND</text>
+<text x="1332" y="680" font-size="15" text-anchor="end" font-weight="400" fill="#222">pin 30</text>
+<text x="1438" y="680" font-size="15" text-anchor="start" font-weight="400" fill="#222">GND</text>
+<text x="1040" y="828" font-size="15" text-anchor="middle" font-weight="400" fill="#222">3.3 V</text>
+<text x="1622" y="380" font-size="15" text-anchor="end" font-weight="400" fill="#222">5 V</text>
+<text x="1622" y="410" font-size="15" text-anchor="end" font-weight="400" fill="#222">GND</text>
+<text x="980" y="887" font-size="15" text-anchor="middle" font-weight="400" fill="#222">Line sensor power, 5 V and GND from PCA ch 15</text>
+<text x="46" y="680" font-size="17" text-anchor="start" font-weight="700" fill="#222">Colors</text>
+<path d="M46 701 H96" stroke="#555" stroke-width="6"/><path d="M47 701 H95" stroke="#222222" stroke-width="4"/>
+<text x="110" y="706" font-size="15" text-anchor="start" font-weight="400" fill="#222">Ground</text>
+<path d="M46 729 H96" stroke="#555" stroke-width="6"/><path d="M47 729 H95" stroke="#2e9e3f" stroke-width="4"/>
+<text x="110" y="734" font-size="15" text-anchor="start" font-weight="400" fill="#222">3.3 V</text>
+<path d="M46 757 H96" stroke="#555" stroke-width="6"/><path d="M47 757 H95" stroke="#d62728" stroke-width="4"/>
+<text x="110" y="762" font-size="15" text-anchor="start" font-weight="400" fill="#222">5 V or battery (two exceptions below)</text>
+<path d="M46 785 H96" stroke="#555" stroke-width="6"/><path d="M47 785 H95" stroke="#6aa5d8" stroke-width="4"/>
+<text x="110" y="790" font-size="15" text-anchor="start" font-weight="400" fill="#222">Driver control, not the real wire color</text>
+<path d="M46 813 H96" stroke="#555" stroke-width="6"/><path d="M47 813 H95" stroke="#9a9a9a" stroke-width="4"/>
+<text x="110" y="818" font-size="15" text-anchor="start" font-weight="400" fill="#222">Motors, servo, USB. On the I2C board: SCL</text>
+<text x="46" y="856" font-size="15" text-anchor="start" font-weight="700" fill="#222">Red is NOT 5 V on: PCA SCL (signal) and ultrasonic VCC (3.3 V).</text>
+<text x="46" y="884" font-size="15" text-anchor="start" font-weight="700" fill="#222">Never put 5 V on the I2C board: it connects straight to the Pi.</text>
+<text x="46" y="912" font-size="15" text-anchor="start" font-weight="400" fill="#222">PCA VCC is 5 V, so it is left off the I2C board cable.</text>
+</svg>

@@ -1,5 +1,5 @@
 @ ---------------------------------------------------------------------------
-@ libpilot.s  -  CSCI 212 Final Project, OSOYOO V4.0 Raspberry Pi robot car
+@ libpilot.s  -  Robee, OSOYOO V4.0 Raspberry Pi robot car
 @ Hector Mendoza
 @
 @ Every decision that uses sensor data is made here, in 32-bit ARM assembly.
@@ -169,7 +169,7 @@ median3:
         pop     {fp, pc}
 
 @ ---------------------------------------------------------------------------
-@ int follow_speed(state *st, int cm)          (Part 1)
+@ int follow_speed(state *st, int cm)
 @ Proportional control: err = cm - target.
 @   cm >= lost_cm (or no echo)  -> 0     (box gone: stop)
 @   |err| <= dead_cm            -> 0     (close enough: hold)
@@ -302,7 +302,7 @@ ac_done:
         pop     {r4, r5, fp, pc}
 
 @ ---------------------------------------------------------------------------
-@ void obstacle_step(state *st, int cm, int dt_ms)      (Part 2)
+@ void obstacle_step(state *st, int cm, int dt_ms)
 @ Phase 0 = cruise straight at `cruise`. When cm < obs_cm, run a timed
 @ offset maneuver that ends on the ORIGINAL line and heading:
 @

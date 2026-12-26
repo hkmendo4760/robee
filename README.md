@@ -9,6 +9,7 @@
 | `test_pilot.py` | Python | Unit tests for every assembly function |
 | `voice_test.py` | Python | Listens to a USB mic and prints the command heard (offline, uses Vosk; motors never run) |
 | `voice_drive.py` | Python | Drives by voice: starts `robot.py` and sends it app letters; every move stops by itself |
+| `oled_test.py` | Python | Draws a blinking face on the SSD1306 screen (I2C 0x3C; nothing moves) |
 | `send_key.py` | Python | Send an app key without the phone |
 | `Makefile` | make | Build `libpilot.so`, run tests, run the car |
 
